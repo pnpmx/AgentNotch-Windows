@@ -10,6 +10,13 @@ pub enum TranscribeError {
     Failed,
 }
 
+pub struct Transcript {
+    pub text: String,
+    /// Whisper code of the language spoken: the chosen one, or the one Whisper
+    /// detected when the setting is "auto".
+    pub language: String,
+}
+
 /// Keeps one loaded model so consecutive dictations start instantly.
 #[derive(Default)]
 pub struct Transcriber {
@@ -41,7 +48,7 @@ impl Transcriber {
         language: &str,
         vocabulary: &str,
         samples: &[f32],
-    ) -> Result<String, TranscribeError> {
+    ) -> Result<Transcript, TranscribeError> {
         let ctx = self.context(model_name)?;
         let mut state = ctx.create_state().map_err(|_| TranscribeError::Load)?;
         let mut params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
@@ -72,7 +79,15 @@ impl Transcriber {
             .filter_map(|segment| segment.to_str_lossy().ok().map(|s| s.trim().to_owned()))
             .filter(|s| !s.is_empty() && !is_non_speech_marker(s))
             .collect();
-        Ok(text.join(" "))
+        let language = if language == "auto" {
+            whisper_rs::get_lang_str(state.full_lang_id_from_state()).unwrap_or_default()
+        } else {
+            language
+        };
+        Ok(Transcript {
+            text: text.join(" "),
+            language: language.to_owned(),
+        })
     }
 }
 

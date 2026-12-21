@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1
+
+- Dictation no longer deletes real words. Filler words are now removed per
+  language, using the one you chose or the one Whisper detects: "este" stays in
+  Spanish, "um" and "em" in Portuguese, "um" in German. Before, a single list
+  applied to every language.
+
 ## 0.6.0
 
 - Orbiting lights: one comet circles the tab for each live agent type,

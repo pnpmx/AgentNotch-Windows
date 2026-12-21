@@ -245,7 +245,7 @@
     "settings.dictationOptions": "Dictado",
     "settings.vocabulary": "Nombres y términos a reconocer, separados por comas",
     "settings.autoEnter": "Pulsar Enter después de pegar",
-    "settings.removeFillers": "Quitar muletillas (eh, este…)",
+    "settings.removeFillers": "Quitar muletillas (eh, em…)",
     "history.title": "Dictados recientes",
     "effort.none": "Ninguno",
     "effort.minimal": "Mínimo",

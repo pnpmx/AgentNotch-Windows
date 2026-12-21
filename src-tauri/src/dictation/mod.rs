@@ -148,11 +148,11 @@ impl Worker {
                         &options.vocabulary,
                         &samples,
                     );
-                    let result = result.map(|text| {
+                    let result = result.map(|transcript| {
                         if options.remove_fillers {
-                            cleanup::remove_fillers(&text)
+                            cleanup::remove_fillers(&transcript.text, &transcript.language)
                         } else {
-                            text
+                            transcript.text
                         }
                     });
                     match result {

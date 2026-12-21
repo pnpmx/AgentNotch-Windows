@@ -1,6 +1,6 @@
 [package]
 name = "agentnotch"
-version = "0.6.0"
+version = "0.6.1"
 description = "Edge-docked usage widget for Codex and Claude with local push-to-talk dictation"
 authors = ["AgentNotch contributors"]
 license = "MIT"
